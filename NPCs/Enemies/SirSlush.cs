@@ -130,7 +130,7 @@ namespace RijamsMod.NPCs.Enemies
 				bool lineOfSight = Collision.CanHitLine(NPC.position, NPC.width, NPC.height, Main.player[NPC.target].position, Main.player[NPC.target].width, Main.player[NPC.target].height);
 				float distance = Math.Abs(NPC.Center.X - Main.player[NPC.target].Center.X) + Math.Abs(NPC.Center.Y - Main.player[NPC.target].Center.Y);
 				// Can attack the player
-				if (NPC.ai[0] >= 30 && NPC.HasValidTarget && Main.netMode != NetmodeID.Server && distance <= requiredDistance && lineOfSight)
+				if (NPC.ai[0] >= 30 && NPC.HasValidTarget && /* Main.netMode != NetmodeID.Server && */ distance <= requiredDistance && lineOfSight)
 				{
 					NPC.ai[0] = 0;
 					SoundEngine.PlaySound(new(Mod.Name + "/Sounds/Custom/SirSlushAlert") { MaxInstances = 5 }, NPC.position);
@@ -147,19 +147,28 @@ namespace RijamsMod.NPCs.Enemies
 
 					// Step up single tiles and half tiles.
 					Collision.StepUp(ref NPC.position, ref NPC.velocity, NPC.width, NPC.height, ref NPC.stepSpeed, ref NPC.gfxOffY);
+
+					if (Main.invasionType != InvasionID.SnowLegion)
+					{
+						NPC.EncourageDespawn(120); // Try despawning if the event is not active.
+					}
 				}
 				// Doesn't take any damage while idle.
 				NPC.immortal = true;
 				// NPC.reflectsProjectiles = true;
 				NPC.dontTakeDamage = true; // Needs to be false or the projectiles won't reflect. But then you still see the damage numbers even though the NPC takes no damage.
-				NPC.DiscourageDespawn(60);
+				if (Main.invasionType == InvasionID.SnowLegion && Main.invasionProgressAlpha > 0)
+				{
+					NPC.DiscourageDespawn(60); // Don't despawn if the event is active.
+				}
+				NPC.netUpdate = true;
 			}
 			else if (AIState == 1) // alert
 			{
 				NPC.FaceTarget();
 				float distance = Math.Abs(NPC.Center.X - Main.player[NPC.target].Center.X) + Math.Abs(NPC.Center.Y - Main.player[NPC.target].Center.Y);
 				// Can attack the player
-				if (NPC.ai[0] == 80 && NPC.HasValidTarget && Main.netMode != NetmodeID.Server && distance <= requiredDistance)
+				if (NPC.ai[0] == 80 && NPC.HasValidTarget && /* Main.netMode != NetmodeID.Server && */ distance <= requiredDistance)
 				{
 					NPC.ai[0] = 0;
 					NPC.frameCounter = 0;
@@ -177,6 +186,7 @@ namespace RijamsMod.NPCs.Enemies
 				NPC.immortal = false;
 				// NPC.reflectsProjectiles = false;
 				NPC.dontTakeDamage = false;
+				NPC.netUpdate = true;
 			}
 			else if (AIState == 2) // attack
 			{
@@ -219,6 +229,7 @@ namespace RijamsMod.NPCs.Enemies
 				NPC.immortal = false;
 				// NPC.reflectsProjectiles = false;
 				NPC.dontTakeDamage = false;
+				NPC.netUpdate = true;
 			}
 			else
 			{

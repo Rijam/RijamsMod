@@ -1,7 +1,11 @@
+using RijamsMod.Projectiles.Summon.Whips;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using RijamsMod.Projectiles.Summon.Whips;
+using Microsoft.Xna.Framework;
+using System.Collections.Generic;
+using System;
+using Terraria.DataStructures;
 
 namespace RijamsMod.Items.Weapons.Summon.Whips
 {

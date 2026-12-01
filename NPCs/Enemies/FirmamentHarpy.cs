@@ -162,8 +162,12 @@ namespace RijamsMod.NPCs.Enemies
 							velocity.Normalize();
 							velocity *= Main.rand.NextFloat(5f, 9f);
 						}
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), npcNewCenter, velocity,
+
+						ModContent.GetInstance<RijamsMod>().BroadcastSound(SoundID.Item20 with { Pitch = 1, Volume = 0.5f, MaxInstances = 6 }, NPC.position);
+
+						int newProjectile = Projectile.NewProjectile(NPC.GetSource_FromAI(), npcNewCenter, velocity,
 							ModContent.ProjectileType<Projectiles.Enemies.FirmamentHarpyFeather>(), 25, 2f, Main.myPlayer);
+						NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, newProjectile);
 					}
 					if (NPC.localAI[1] >= 60)
 					{

@@ -15,8 +15,13 @@ namespace RijamsMod.Buffs.Pets
 
 		public override void Update(Player player, ref int buffIndex)
 		{
-			RijamsModPlayer modPlayer = player.GetModPlayer<RijamsModPlayer>();
-			player.BuffHandle_SpawnPetIfNeededAndSetTime(buffIndex, ref modPlayer.dwarfStarPet, ModContent.ProjectileType<Projectiles.Pets.DwarfStar>());
+			player.buffTime[buffIndex] = 18000;
+			player.GetModPlayer<RijamsModPlayer>().dwarfStarPet = true;
+			bool petProjectileNotSpawned = player.ownedProjectileCounts[ModContent.ProjectileType<Projectiles.Pets.DwarfStar>()] <= 0;
+			if (petProjectileNotSpawned && player.whoAmI == Main.myPlayer)
+			{
+				Projectile.NewProjectile(Entity.GetSource_None(), player.position.X + (float)(player.width / 2), player.position.Y + (float)(player.height / 2), 0f, 0f, ModContent.ProjectileType<Projectiles.Pets.DwarfStar>(), 0, 0f, player.whoAmI, 0f, 0f);
+			}
 		}
 	}
 	public class LumothBuff : ModBuff
@@ -31,8 +36,13 @@ namespace RijamsMod.Buffs.Pets
 
 		public override void Update(Player player, ref int buffIndex)
 		{
-			RijamsModPlayer modPlayer = player.GetModPlayer<RijamsModPlayer>();
-			player.BuffHandle_SpawnPetIfNeededAndSetTime(buffIndex, ref modPlayer.lumothPet, ModContent.ProjectileType<Projectiles.Pets.Lumoth>());
+			player.buffTime[buffIndex] = 18000;
+			player.GetModPlayer<RijamsModPlayer>().lumothPet = true;
+			bool petProjectileNotSpawned = player.ownedProjectileCounts[ModContent.ProjectileType<Projectiles.Pets.Lumoth>()] <= 0;
+			if (petProjectileNotSpawned && player.whoAmI == Main.myPlayer)
+			{
+				Projectile.NewProjectile(Entity.GetSource_None(), player.position.X + (float)(player.width / 2), player.position.Y + (float)(player.height / 2), 0f, 0f, ModContent.ProjectileType<Projectiles.Pets.Lumoth>(), 0, 0f, player.whoAmI, 0f, 0f);
+			}
 		}
 	}
 	public class LEDLumothBuff : ModBuff
@@ -47,8 +57,13 @@ namespace RijamsMod.Buffs.Pets
 
 		public override void Update(Player player, ref int buffIndex)
 		{
-			RijamsModPlayer modPlayer = player.GetModPlayer<RijamsModPlayer>();
-			player.BuffHandle_SpawnPetIfNeededAndSetTime(buffIndex, ref modPlayer.lEDLumothPet, ModContent.ProjectileType<Projectiles.Pets.LEDLumoth>());
+			player.buffTime[buffIndex] = 18000;
+			player.GetModPlayer<RijamsModPlayer>().lEDLumothPet = true;
+			bool petProjectileNotSpawned = player.ownedProjectileCounts[ModContent.ProjectileType<Projectiles.Pets.LEDLumoth>()] <= 0;
+			if (petProjectileNotSpawned && player.whoAmI == Main.myPlayer)
+			{
+				Projectile.NewProjectile(Entity.GetSource_None(), player.position.X + (float)(player.width / 2), player.position.Y + (float)(player.height / 2), 0f, 0f, ModContent.ProjectileType<Projectiles.Pets.LEDLumoth>(), 0, 0f, player.whoAmI, 0f, 0f);
+			}
 		}
 	}
 	public class SnuggetBuff : ModBuff
@@ -63,8 +78,13 @@ namespace RijamsMod.Buffs.Pets
 
 		public override void Update(Player player, ref int buffIndex)
 		{
-			RijamsModPlayer modPlayer = player.GetModPlayer<RijamsModPlayer>();
-			player.BuffHandle_SpawnPetIfNeededAndSetTime(buffIndex, ref modPlayer.snuggetPet, ModContent.ProjectileType<Projectiles.Pets.Snugget>());
+			player.buffTime[buffIndex] = 18000;
+			player.GetModPlayer<RijamsModPlayer>().snuggetPet = true;
+			bool petProjectileNotSpawned = player.ownedProjectileCounts[ModContent.ProjectileType<Projectiles.Pets.Snugget>()] <= 0;
+			if (petProjectileNotSpawned && player.whoAmI == Main.myPlayer)
+			{
+				Projectile.NewProjectile(Entity.GetSource_None(), player.position.X + (float)(player.width / 2), player.position.Y + (float)(player.height / 2), 0f, 0f, ModContent.ProjectileType<Projectiles.Pets.Snugget>(), 0, 0f, player.whoAmI, 0f, 0f);
+			}
 		}
 	}
 	public class FluffaloBuff : ModBuff
@@ -79,8 +99,13 @@ namespace RijamsMod.Buffs.Pets
 
 		public override void Update(Player player, ref int buffIndex)
 		{
-			RijamsModPlayer modPlayer = player.GetModPlayer<RijamsModPlayer>();
-			player.BuffHandle_SpawnPetIfNeededAndSetTime(buffIndex, ref modPlayer.fluffaloPet, ModContent.ProjectileType<Projectiles.Pets.Fluffalo>());
+			player.buffTime[buffIndex] = 18000;
+			player.GetModPlayer<RijamsModPlayer>().fluffaloPet = true;
+			bool petProjectileNotSpawned = player.ownedProjectileCounts[ModContent.ProjectileType<Projectiles.Pets.Fluffalo>()] <= 0;
+			if (petProjectileNotSpawned && player.whoAmI == Main.myPlayer)
+			{
+				Projectile.NewProjectile(Entity.GetSource_None(), player.position.X + (float)(player.width / 2), player.position.Y + (float)(player.height / 2), 0f, 0f, ModContent.ProjectileType<Projectiles.Pets.Fluffalo>(), 0, 0f, player.whoAmI, 0f, 0f);
+			}
 		}
 	}
 	public class BabyStardustDragonBuff : ModBuff
@@ -93,8 +118,13 @@ namespace RijamsMod.Buffs.Pets
 
 		public override void Update(Player player, ref int buffIndex)
 		{
-			RijamsModPlayer modPlayer = player.GetModPlayer<RijamsModPlayer>();
-			player.BuffHandle_SpawnPetIfNeededAndSetTime(buffIndex, ref modPlayer.babyStardustDragonPet, ModContent.ProjectileType<Projectiles.Pets.BabyStardustDragon>());
+			player.buffTime[buffIndex] = 18000;
+			player.GetModPlayer<RijamsModPlayer>().babyStardustDragonPet = true;
+			bool petProjectileNotSpawned = player.ownedProjectileCounts[ModContent.ProjectileType<Projectiles.Pets.BabyStardustDragon>()] <= 0;
+			if (petProjectileNotSpawned && player.whoAmI == Main.myPlayer)
+			{
+				Projectile.NewProjectile(Entity.GetSource_None(), player.position.X + (float)(player.width / 2), player.position.Y + (float)(player.height / 2), 0f, 0f, ModContent.ProjectileType<Projectiles.Pets.BabyStardustDragon>(), 0, 0f, player.whoAmI, 0f, 0f);
+			}
 		}
 	}
 }

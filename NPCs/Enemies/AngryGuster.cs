@@ -135,8 +135,8 @@ namespace RijamsMod.NPCs.Enemies
 						velocity.Normalize();
 						Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center + new Vector2(8 * NPC.direction, 8), velocity, ModContent.ProjectileType<Projectiles.Enemies.WindGust>(), 5, 32f);
 
-						ModContent.GetInstance<RijamsMod>().PlayNetworkSound(SoundID.Item45 with { Pitch = -1f }, NPC.Center, Main.player[Main.myPlayer]);
-						ModContent.GetInstance<RijamsMod>().PlayNetworkSound("Terraria/Sounds/Custom/dd2_dark_mage_attack_0", volume: 1f, pitch: -1f, NPC.Center, Main.player[Main.myPlayer]);
+						ModContent.GetInstance<RijamsMod>().BroadcastSound(SoundID.Item45 with { Pitch = -1f }, NPC.Center);
+						ModContent.GetInstance<RijamsMod>().BroadcastSound("Terraria/Sounds/Custom/dd2_dark_mage_attack_0", volume: 1f, pitch: -1f, NPC.Center);
 						NPC.velocity -= new Vector2(NPC.direction * 0.5f, 0);
 						NPC.netUpdate = true;
 					}

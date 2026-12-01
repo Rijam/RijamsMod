@@ -92,31 +92,39 @@ namespace RijamsMod.NPCs.Enemies
 			float speed = 2f;
 			float movementSpeedX = 0.6f;
 
-			NPC.ai[2] += 1f;
 			if (NPC.ai[2] >= 180f)
 			{
 				NPC.ai[2] = 0f;
-				if (Main.netMode != NetmodeID.MultiplayerClient)
+				Player target = Main.player[NPC.target];
+				bool canShootAtTarget = target.active && !target.dead;
+				if (Main.netMode != NetmodeID.MultiplayerClient && canShootAtTarget)
 				{
-					Vector2 projectileVector = new(NPC.position.X + (float)NPC.width * 0.5f - (float)(NPC.direction * 12), NPC.position.Y + (float)NPC.height * 0.5f);
-					float speedX = Main.player[NPC.target].position.X + (float)Main.player[NPC.target].width * 0.5f - projectileVector.X;
-					float speedY = Main.player[NPC.target].position.Y + (float)Main.player[NPC.target].height * 0.5f - projectileVector.Y;
+					Vector2 projectileVector = new(NPC.Center.X - (NPC.direction * 12), NPC.Center.Y);
+					float speedX = target.Center.X - projectileVector.X;
+					float speedY = target.Center.Y - projectileVector.Y;
 					float sqrtX2Y2 = (float)Math.Sqrt(speedX * speedX + speedY * speedY);
-					NPC.netUpdate = true;
 					sqrtX2Y2 = 9f / sqrtX2Y2;
 					speedX *= sqrtX2Y2;
 					speedY *= sqrtX2Y2;
+
+					if (speedX < 0 && NPC.direction == 1)
+					{
+						speedX *= -1;
+					}
+					if (speedX > 0 && NPC.direction == -1)
+					{
+						speedX *= -1;
+					}
+
 					projectileVector.X += speedX;
 					projectileVector.Y += speedY;
 
 					NPC.FaceTarget();
 					int projectileDamage = 15;
 					int projectileType = ProjectileID.BulletSnowman;
-					SoundEngine.PlaySound(SoundID.Item36, NPC.position);
-					if (NPC.confused)
-					{
-						speedX *= NPC.direction;
-					}
+
+					ModContent.GetInstance<RijamsMod>().BroadcastSound(SoundID.Item36, NPC.position);
+
 					for (int i = 0; i < 3; i++)
 					{
 						int newProjectile = Projectile.NewProjectile(Entity.GetSource_FromAI(), projectileVector.X, projectileVector.Y, speedX, speedY, projectileType, projectileDamage, 0.5f, Main.myPlayer);
@@ -137,6 +145,7 @@ namespace RijamsMod.NPCs.Enemies
 				{
 					NPC.direction *= -1;
 					NPC.ai[3] = 60f;
+					NPC.netUpdate = true;
 				}
 				NPC.localAI[2] = NPC.position.X;
 				if (NPC.ai[3] == 0f)
@@ -149,16 +158,16 @@ namespace RijamsMod.NPCs.Enemies
 					NPC.ai[0] = 0f;
 					NPC.ai[1] += 1f;
 					NPC.velocity.Y = -8.2f;
-					NPC.velocity.X += (float)NPC.direction * movementSpeedX * 1.1f;
+					NPC.velocity.X += NPC.direction * movementSpeedX * 1.1f;
 				}
 				else
 				{
 					NPC.velocity.Y = -6f;
-					NPC.velocity.X += (float)NPC.direction * movementSpeedX * 0.9f;
+					NPC.velocity.X += NPC.direction * movementSpeedX * 0.9f;
 				}
 				NPC.spriteDirection = NPC.direction;
 			}
-			NPC.velocity.X += (float)NPC.direction * movementSpeedX * 0.01f;
+			NPC.velocity.X += NPC.direction * movementSpeedX * 0.01f;
 
 			if (NPC.ai[3] > 0f)
 			{
@@ -166,11 +175,11 @@ namespace RijamsMod.NPCs.Enemies
 			}
 			if (NPC.velocity.X > speed && NPC.direction > 0)
 			{
-				NPC.velocity.X = 4f;
+				NPC.velocity.X = speed;
 			}
 			if (NPC.velocity.X < -speed && NPC.direction < 0)
 			{
-				NPC.velocity.X = -4f;
+				NPC.velocity.X = -speed;
 			}
 		}
 

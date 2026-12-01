@@ -170,26 +170,6 @@ RijamsModConfigServer: {
 			'''
 	}
 
-	YoyoStaticInvincibility: {
-		Label: "[i:3278]   Yoyos use Static Invincibility"
-		Tooltip:
-			'''
-			This option toggles if Yoyos use 
-			static invincibility or global invincibility.
-			  When On: Yoyos use static invincibility.
-			  When Off: Yoyos use global invincibility.
-			    Turn Off for vanilla behavior.
-			Default value: On
-
-			Global Invincibility means damaged entities will be temporarily
-			  invulnerable to all sources of piercing damage from the same player.
-			  This type of invincibility will block other types of attacks from the player.
-			Static Invincibility means damaged entities will only be
-			  invulnerable to damage from that specific projectile type.
-			  This type of invincibility allows other attacks to still deal damage.
-			'''
-	}
-
 	TownNPCsCrossModSupport: {
 		Label: "[i:3121]   Town NPCs Cross Mod Support"
 		Tooltip:
