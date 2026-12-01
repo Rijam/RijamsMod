@@ -68,7 +68,7 @@ namespace RijamsMod.Projectiles.Melee
 		/*
 		// This hook lets us change how the held projectile looks while a mannequin is holding it.
 		// The following code is adapted from vanilla's Projectile.AI_DisplayDoll for aiStyle 99 (Yoyo)
-		public override bool DisplayDollSettings(Player doll, TEDisplayDoll.DisplayDollPose pose, ref int aiStyle, ref int aiType)
+		public override bool DisplayDollSettings(Player doll, TEDisplayDoll.DisplayDollPose pose, Item weapon, ref int aiStyle, ref int aiType)
 		{
 			Projectile.spriteDirection = Projectile.direction;
 			Projectile.position = new Vector2(doll.Center.X + (9 * doll.direction), doll.Bottom.Y - 8f); // Set the position to be at the mannequin's feet.

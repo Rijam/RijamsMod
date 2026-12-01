@@ -281,7 +281,8 @@ namespace RijamsMod.Projectiles.Melee
 
 		// This hook lets us change how the held projectile looks while a mannequin is holding it.
 		// The following code is adapted from vanilla's Projectile.AI_DisplayDoll for aiStyle 161 (Shortsword)
-		public override bool DisplayDollSettings(Player doll, TEDisplayDoll.DisplayDollPose pose, ref int aiStyle, ref int aiType)
+		/*
+		public override bool DisplayDollSettings(Player doll, TEDisplayDoll.DisplayDollPose pose, Item weapon, ref int aiStyle, ref int aiType)
 		{
 			Projectile.spriteDirection = Projectile.direction; // Set the direction of the sprite to the direction the projectile is facing.
 			Vector2 projectileRotation = Vector2.UnitX * 4f; // This will move the projectile forward in the mannequin's hand because the hitbox of the projectile is the center of the sprite.
@@ -301,5 +302,6 @@ namespace RijamsMod.Projectiles.Melee
 
 			return false;
 		}
+		*/
 	}
 }

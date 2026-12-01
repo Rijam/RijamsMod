@@ -10,8 +10,6 @@ namespace RijamsMod.Items.Accessories.Magic
 	{
 		public override void SetDefaults()
 		{
-			Item.width = 28;
-			Item.height = 20;
 			Item.rare = ItemRarityID.Green;
 			Item.value = Item.sellPrice(0, 1, 50, 0);
 			Item.accessory = true;
@@ -36,8 +34,6 @@ namespace RijamsMod.Items.Accessories.Magic
 	{
 		public override void SetDefaults()
 		{
-			Item.width = 28;
-			Item.height = 28;
 			Item.rare = ItemRarityID.Lime; //7
 			Item.value = Item.sellPrice(0, 5, 0, 0);
 			Item.accessory = true;
@@ -75,8 +71,6 @@ namespace RijamsMod.Items.Accessories.Magic
 	{
 		public override void SetDefaults()
 		{
-			Item.width = 28;
-			Item.height = 28;
 			Item.rare = ItemRarityID.Cyan; //9
 			Item.value = Item.sellPrice(0, 10, 0, 0);
 			Item.accessory = true;

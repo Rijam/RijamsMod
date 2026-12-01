@@ -287,8 +287,6 @@ namespace RijamsMod.Items.Armor.Skyware
 
 		public override void SetDefaults()
 		{
-			Item.width = 22;
-			Item.height = 18;
 			Item.value = 2000;
 			Item.rare = ItemRarityID.Blue;
 			Item.defense = 4;

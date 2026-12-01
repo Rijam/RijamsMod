@@ -280,7 +280,8 @@ namespace RijamsMod.Projectiles.Magic
 
 		// This hook lets us change how the held projectile looks while a mannequin is holding it.
 		// The following code is adapted from vanilla's Projectile.AI_DisplayDoll for aiStyle 100 (MedusaRay)
-		public override bool DisplayDollSettings(Player doll, TEDisplayDoll.DisplayDollPose pose, ref int aiStyle, ref int aiType)
+		/*
+		public override bool DisplayDollSettings(Player doll, TEDisplayDoll.DisplayDollPose pose, Item weapon, ref int aiStyle, ref int aiType)
 		{
 			Vector2 offset = Vector2.Zero;
 			offset.X = doll.direction * 6f;
@@ -303,5 +304,6 @@ namespace RijamsMod.Projectiles.Magic
 
 			return false;
 		}
+		*/
 	}
 }

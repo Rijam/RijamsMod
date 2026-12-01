@@ -344,6 +344,15 @@
 	* Increased the delay between attacks on normal mode to 1.5 seconds. (Expert and above still remains at 1 second.)
 	* Slightly decreased the spawn rates of the Dark Soldier while in hell.
 
+1.2.9.3 - (November 30, 2026)
+	* Fixed Sir Sluch not working properly in multiplayer.
+	* Fixed Sir Slush not despawning after the Frost Legion has ended.
+	* Sir Slushes cannot spawn if there are already 10 Sir Slushes alive.
+	* Fixed Snowman Muscle firing behind itself on rare occasions.
+	* Fixed Snowman Muscle gaining more speed than it should've. It is now properly slower than the Snowman Gangsta.
+	* Added a sound to when the Firmament Harpy shoots feathers.
+	* Fixed Snowman Muscle and Angry Guster's attack sound not playing in multiplayer.
+
 1.3.0.0 - (? ?, ?)
 	* Added a config option to make Yoyos use static immunity frames instead of global.
 	* Added Flask of Daybroken.

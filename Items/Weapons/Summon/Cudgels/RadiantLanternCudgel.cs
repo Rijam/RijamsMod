@@ -17,15 +17,13 @@ namespace RijamsMod.Items.Weapons.Summon.Cudgels
 			base.SetStaticDefaults();
 			// DisplayName.SetDefault("Radiant Lantern Cudgel");
 			// Tooltip.SetDefault("Summons a Radiant Lantern to heal you\nTwo players with the lowest HP within its aura will be targeted\n20 HP every 30 seconds\n30 tile radius");
-			ItemOriginDesc.itemList.Add(Item.type, new List<string> { "[c/474747:Dropped by Empress of Light]" });
+			ItemOriginDesc.itemList.Add(Item.type, ["[c/474747:Dropped by Empress of Light]"]);
 		}
 
 		public override void SetDefaults()
 		{
 			Item.damage = 1; // Token amount of damage so it can be reforged and so it shows up in summon weapon filters.
 			Item.knockBack = 0f;
-			Item.width = 18;
-			Item.height = 48;
 			Item.useTime = 30;
 			Item.useAnimation = 30;
 			Item.useStyle = ItemUseStyleID.RaiseLamp;

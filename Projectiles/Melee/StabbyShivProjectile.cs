@@ -135,7 +135,8 @@ namespace RijamsMod.Projectiles.Melee
 
 		// This hook lets us change how the held projectile looks while a mannequin is holding it.
 		// The following code is adapted from vanilla's Projectile.AI_DisplayDoll for aiStyle 161 (Shortsword)
-		public override bool DisplayDollSettings(Player doll, TEDisplayDoll.DisplayDollPose pose, ref int aiStyle, ref int aiType)
+		/*
+		public override bool DisplayDollSettings(Player doll, TEDisplayDoll.DisplayDollPose pose, Item weapon, ref int aiStyle, ref int aiType)
 		{
 			SetVisualOffsets(); // The code in this method is important to align the sprite with the hitbox how we want it to
 
@@ -157,6 +158,7 @@ namespace RijamsMod.Projectiles.Melee
 
 			return false;
 		}
+		*/
 	}
 	public class FrostyShivProjectile : StabbyShivProjectile
 	{
@@ -182,11 +184,13 @@ namespace RijamsMod.Projectiles.Melee
 			SetVisualOffsets(); // The code in this method is important to align the sprite with the hitbox how we want it to
 		}
 
-		public override bool DisplayDollSettings(Player doll, TEDisplayDoll.DisplayDollPose pose, ref int aiStyle, ref int aiType)
+		/*
+		public override bool DisplayDollSettings(Player doll, TEDisplayDoll.DisplayDollPose pose, Item weapon, ref int aiStyle, ref int aiType)
 		{
 			SetVisualOffsets(); // The code in this method is important to align the sprite with the hitbox how we want it to
-			return base.DisplayDollSettings(doll, pose, ref aiStyle, ref aiType);
+			return base.DisplayDollSettings(doll, pose, weapon, ref aiStyle, ref aiType);
 		}
+		*/
 
 		private void SetVisualOffsets()
 		{

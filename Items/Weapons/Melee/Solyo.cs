@@ -22,8 +22,6 @@ namespace RijamsMod.Items.Weapons.Melee
 		public override void SetDefaults()
 		{
 			Item.useStyle = ItemUseStyleID.Shoot;
-			Item.width = 24;
-			Item.height = 24;
 			Item.useAnimation = 25;
 			Item.useTime = 25;
 			Item.shootSpeed = 16f;

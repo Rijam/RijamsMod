@@ -16,8 +16,6 @@ namespace RijamsMod.Items.Weapons.Ranged.Ammo
 			Item.damage = 11;
 			Item.knockBack = 3f;
 			Item.value = 6;
-			Item.width = 8;
-			Item.height = 12;
 			Item.rare = ItemRarityID.LightRed;
 			Item.shootSpeed = 3f;
 			Item.shoot = ModContent.ProjectileType<Projectiles.Ranged.SulfurBullet>();   //The projectile shoot when your weapon using this ammo

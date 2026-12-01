@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
@@ -372,6 +373,68 @@ namespace RijamsMod
 		}
 
 		/// <summary>
+		/// Plays a sound for all clients. Only supports Volume and Pitch modifiers.
+		/// </summary>
+		/// <param name="soundStyle"></param>
+		/// <param name="position"></param>
+		/// <returns>True if multiplayer, false if single player.</returns>
+		public bool BroadcastSound(SoundStyle soundStyle, Vector2 position)
+		{
+			if (Main.netMode == NetmodeID.Server)
+			{
+				ModPacket packet = GetPacket();
+				packet.Write((byte)RijamsModMessageType.BroadcastSound); // Message type
+				packet.Write(soundStyle.SoundPath); // Sound path
+				packet.Write(soundStyle.Volume); // Volume
+				packet.Write(soundStyle.Pitch); // Pitch
+				packet.WriteVector2(position); // Position
+				packet.Send(); // Send to everyone
+
+				return true;
+			}
+			return false;
+		}
+
+		/// <summary>
+		/// Plays a sound for all clients. Only supports Volume and Pitch modifiers.
+		/// </summary>
+		/// <param name="soundPath"></param>
+		/// <param name="volume"></param>
+		/// <param name="pitch"></param>
+		/// <param name="position"></param>
+		/// <returns>True if multiplayer, false if single player.</returns>
+		public bool BroadcastSound(string soundPath, float volume, float pitch, Vector2 position)
+		{
+			if (Main.netMode == NetmodeID.Server)
+			{
+				ModPacket packet = GetPacket();
+				packet.Write((byte)RijamsModMessageType.BroadcastSound); // Message type
+				packet.Write(soundPath); // Sound path
+				packet.Write(volume); // Volume
+				packet.Write(pitch); // Pitch
+				packet.WriteVector2(position); // Position
+				packet.Send(); // Send to everyone
+
+				return true;
+			}
+			return false;
+		}
+
+		/// <summary>
+		/// Receives the packet and plays the sound.
+		/// </summary>
+		/// <param name="reader"></param>
+		internal static void BroadcastSoundReceive(BinaryReader reader)
+		{
+			string soundPath = reader.ReadString();
+			float volume = reader.ReadSingle();
+			float pitch = reader.ReadSingle();
+			Vector2 position = reader.ReadVector2();
+
+			SoundEngine.PlaySound(new SoundStyle(soundPath) with { Volume = volume, Pitch = pitch }, position);
+		}
+
+		/// <summary>
 		/// Use to increase (or decrease) the player's mana and sync it across the network.
 		/// </summary>
 		/// <param name="playerWhoAmI">The index of the player.</param>
@@ -482,6 +545,9 @@ namespace RijamsMod
 				case RijamsModMessageType.PlayNetworkSound:
 					PlayNetworkSoundReceive(reader);
 					break;
+				case RijamsModMessageType.BroadcastSound:
+					BroadcastSoundReceive(reader);
+					break;
 				case RijamsModMessageType.SnuggetUnlockOrExchange:
 					SnuggetPetLicense.SnuggetUnlockOrExchangePet(ref RijamsModWorld.boughtSnuggetPet, ModContent.NPCType<SnuggetPet>(), "Mods.RijamsMod.UI.LicenseSnuggetUse");
 					Logger.Debug("RijamsMod: Snugget Town Pet Unlock or Exchange (Multiplayer packet).");
@@ -506,6 +572,7 @@ namespace RijamsMod
 		SetQuestPrimeThruster,
 		SetHellTraderArrivable,
 		PlayNetworkSound,
+		BroadcastSound,
 		SnuggetUnlockOrExchange,
 		HealMana
 	}

@@ -347,7 +347,8 @@ namespace RijamsMod.Projectiles.Melee.JoustingLances
 
 		// This hook lets us change how the held projectile looks while a mannequin is holding it.
 		// The following code is adapted from vanilla's Projectile.AI_DisplayDoll for aiStyle 19 (Spear)
-		public override bool DisplayDollSettings(Player doll, TEDisplayDoll.DisplayDollPose pose, ref int aiStyle, ref int aiType)
+		/*
+		public override bool DisplayDollSettings(Player doll, TEDisplayDoll.DisplayDollPose pose, Item weapon, ref int aiStyle, ref int aiType)
 		{
 			Projectile.direction = doll.direction;
 			Projectile.spriteDirection = -Projectile.direction;
@@ -370,5 +371,6 @@ namespace RijamsMod.Projectiles.Melee.JoustingLances
 
 			return false;
 		}
+		*/
 	}
 }

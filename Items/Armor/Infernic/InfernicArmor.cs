@@ -29,8 +29,6 @@ namespace RijamsMod.Items.Armor.Infernic
 
 		public override void SetDefaults()
 		{
-			Item.width = 22;
-			Item.height = 24;
 			Item.value = 20000;
 			Item.rare = ItemRarityID.Orange;//3
 			Item.defense = 7;
@@ -82,8 +80,6 @@ namespace RijamsMod.Items.Armor.Infernic
 
 		public override void SetDefaults()
 		{
-			Item.width = 32;
-			Item.height = 20;
 			Item.value = 20000;
 			Item.rare = ItemRarityID.Orange;
 			Item.defense = 8;
@@ -119,8 +115,6 @@ namespace RijamsMod.Items.Armor.Infernic
 
 		public override void SetDefaults()
 		{
-			Item.width = 22;
-			Item.height = 18;
 			Item.value = 20000;
 			Item.rare = ItemRarityID.Orange;
 			Item.defense = 7;

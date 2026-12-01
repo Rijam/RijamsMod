@@ -10,8 +10,6 @@ namespace RijamsMod.Items.Accessories.Defense
 	{
 		public override void SetDefaults()
 		{
-			Item.width = 22;
-			Item.height = 22;
 			Item.value = Item.sellPrice(0, 0, 1);
 			Item.rare = ItemRarityID.Blue;
 			Item.defense = 1;
@@ -37,8 +35,6 @@ namespace RijamsMod.Items.Accessories.Defense
 	{
 		public override void SetDefaults()
 		{
-			Item.width = 34;
-			Item.height = 28;
 			Item.value = Item.sellPrice(0, 0, 75);
 			Item.rare = ItemRarityID.Green;
 			Item.defense = 1;
@@ -64,8 +60,6 @@ namespace RijamsMod.Items.Accessories.Defense
 	{
 		public override void SetDefaults()
 		{
-			Item.width = 28;
-			Item.height = 24;
 			Item.value = Item.sellPrice(0, 1, 50);
 			Item.rare = ItemRarityID.Yellow;
 			Item.defense = 1;

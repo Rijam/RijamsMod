@@ -25,8 +25,6 @@ namespace RijamsMod.Items.Weapons.Melee
 			Item.useAnimation = 48;
 			Item.useTime = 48;
 			Item.shootSpeed = 6f; // The range of the projectile.
-			Item.width = 44;
-			Item.height = 36;
 			Item.UseSound = SoundID.Item77;
 			Item.shoot = ModContent.ProjectileType<GranitizationProj>();
 			Item.rare = ItemRarityID.Blue;

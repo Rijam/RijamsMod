@@ -8,6 +8,7 @@ using Terraria.ModLoader;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent;
+using Terraria.Audio;
 
 namespace RijamsMod.NPCs.Enemies
 {
@@ -134,7 +135,7 @@ namespace RijamsMod.NPCs.Enemies
 			}
 
 			// If moving very slowly or not moving at all.
-			if (Math.Abs(NPC.velocity.X) < 1f && Math.Abs(NPC.velocity.Y) < 1f && Main.netMode != NetmodeID.MultiplayerClient)
+			if (Math.Abs(NPC.velocity.X) < 1f && Math.Abs(NPC.velocity.Y) < 1f)
 			{
 				if (NPC.localAI[0] <= 0)
 				{
@@ -142,7 +143,7 @@ namespace RijamsMod.NPCs.Enemies
 					NPC.localAI[1]++;
 					AIState = 1;
 					NPC.netUpdate = true;
-					if (NPC.localAI[1] % 10 == 0) // Shoot 6 times with a 10 tick delay between shots
+					if (NPC.localAI[1] % 10 == 0 && Main.netMode != NetmodeID.MultiplayerClient) // Shoot 6 times with a 10 tick delay between shots
 					{
 						targetPosX = target.position.X + (float)target.width * 0.5f - npcNewCenter.X;
 						targetPosY = target.Center.Y - npcNewCenter.Y;
@@ -162,8 +163,12 @@ namespace RijamsMod.NPCs.Enemies
 							velocity.Normalize();
 							velocity *= Main.rand.NextFloat(5f, 9f);
 						}
-						Projectile.NewProjectile(NPC.GetSource_FromAI(), npcNewCenter, velocity,
+
+						ModContent.GetInstance<RijamsMod>().BroadcastSound(SoundID.Item20 with { Pitch = 1, Volume = 0.5f, MaxInstances = 6 }, NPC.position);
+
+						int newProjectile = Projectile.NewProjectile(NPC.GetSource_FromAI(), npcNewCenter, velocity,
 							ModContent.ProjectileType<Projectiles.Enemies.FirmamentHarpyFeather>(), 25, 2f, Main.myPlayer);
+						NetMessage.SendData(MessageID.SyncProjectile, -1, -1, null, newProjectile);
 					}
 					if (NPC.localAI[1] >= 60)
 					{
@@ -242,11 +247,15 @@ namespace RijamsMod.NPCs.Enemies
 		public override void SendExtraAI(BinaryWriter writer)
 		{
 			writer.Write(AIState);
+			writer.Write(timesAttacked);
+			writer.Write(forceRelocate);
 		}
 
 		public override void ReceiveExtraAI(BinaryReader reader)
 		{
 			AIState = reader.ReadInt32();
+			timesAttacked = reader.ReadInt32();
+			forceRelocate = reader.ReadBoolean();
 		}
 
 		public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)

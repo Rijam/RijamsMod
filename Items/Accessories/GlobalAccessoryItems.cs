@@ -13,13 +13,13 @@ namespace RijamsMod.Items.Accessories
 	// See other GlobalItem classes in ExampleMod to see other ways that GlobalItem can be used.
 	public class GlobalAccessoryItems : GlobalItem
 	{
-		public override void PickAmmo(Item weapon, Item ammo, Player player, ref int type, ref float speed, ref StatModifier damage, ref float knockback)
+		public override void PickAmmo(Item weapon, Item ammo, Player player, ref int type, ref float speed, ref StatModifier weaponDamage, ref StatModifier ammoDamage, ref float knockback)
 		{
 			if (player.GetModPlayer<RijamsModPlayer>().Accessory_RocketBooster && (ammo.type == AmmoID.Rocket || weapon.useAmmo == AmmoID.Rocket || 
 					ammo.type == ItemID.ExplosiveJackOLantern || weapon.useAmmo == ItemID.ExplosiveJackOLantern || ammo.type == ItemID.Nail ||
 					weapon.useAmmo == ItemID.Nail || ammo.type == ItemID.StyngerBolt || weapon.useAmmo == ItemID.StyngerBolt) && !player.GetModPlayer<RijamsModPlayer>().Accessory_GamutApparatus)
 			{
-				damage += 0.1f;
+				ammoDamage += 0.1f;
 				knockback *= 1.1f;
 				speed *= 1.5f;
 			}
@@ -39,7 +39,7 @@ namespace RijamsMod.Items.Accessories
 				if (type == ProjectileID.WoodenArrowFriendly)
 				{
 					type = ProjectileID.FireArrow;
-					damage.Flat += 2;
+					ammoDamage.Flat += 2;
 				}
 			}
 			if (player.armor[0].type == ModContent.ItemType<RedSkywareHelmet>()) // If the Red Skyware Helmet is equipped in the helmet slot

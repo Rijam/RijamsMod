@@ -435,7 +435,8 @@ namespace RijamsMod.Projectiles.Tools
 
 		// This hook lets us change how the held projectile looks while a mannequin is holding it.
 		// The following code is adapted from vanilla's Projectile.AI_DisplayDoll for aiStyle 20 (Drill)
-		public override bool DisplayDollSettings(Player doll, TEDisplayDoll.DisplayDollPose pose, ref int aiStyle, ref int aiType)
+		/*
+		public override bool DisplayDollSettings(Player doll, TEDisplayDoll.DisplayDollPose pose, Item weapon, ref int aiStyle, ref int aiType)
 		{
 			Projectile.spriteDirection = Projectile.direction;
 			Vector2 projectileRotation = Vector2.UnitX * 20f; // How far out the item is held.
@@ -452,5 +453,6 @@ namespace RijamsMod.Projectiles.Tools
 			Projectile.rotation = (float)Math.Atan2(projectileRotation.Y, projectileRotation.X) + MathHelper.PiOver2; // Set the projectile's rotation based on the mannequin's hand.
 			return false;
 		}
+		*/
 	}
 }

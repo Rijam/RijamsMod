@@ -1,8 +1,9 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.DataStructures;
 
 namespace RijamsMod.Items.Weapons.Magic
 {
@@ -67,7 +68,7 @@ namespace RijamsMod.Items.Weapons.Magic
 				.AddIngredient(ItemID.LivingFireBlock, 20)
 				.AddIngredient(ItemID.LivingFrostFireBlock, 20)
 				.AddCondition(Condition.InSnow)
-				.AddCondition(Condition.NearLava)
+				.AddCondition(Condition.NearLiquid(LiquidID.Lava))
 				.Register();
 		}
 	}
